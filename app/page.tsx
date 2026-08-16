@@ -3,28 +3,23 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-
-interface LoginOption {
-  name: string;
-  icon: string;
-}
-
-const LOGIN_OPTIONS: LoginOption[] = [
-  { name: "Google", icon: "/google-icon.svg" },
-  { name: "Facebook", icon: "/facebook-icon.svg" },
-  { name: "Apple", icon: "/apple-icon.svg" },
-];
+import { useRouter } from "next/navigation";
+import LoginOption from "@/components/auth/loginOption";
 
 export default function Home() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("");
     console.log("Form submitted");
   };
 
   const handleSocialLogin = async (provider: string) => {
+    router.push("");
     console.log(`Logging in with ${provider}`);
   };
 
@@ -90,33 +85,12 @@ export default function Home() {
         </div>
 
         <div className="flex flex-col gap-3 mb-28">
-          {LOGIN_OPTIONS.map((option) => (
-            <Button
-              key={option.name}
-              type="button"
-              variant="outline"
-              className="w-full gap-2"
-              onClick={() => handleSocialLogin(option.name)}
-              disabled={isLoading}
-            >
-              <Image
-                src={option.icon}
-                alt={`${option.name} icon`}
-                width={20}
-                height={20}
-                className="flex-shrink-0"
-              />
-              <span>Continue with {option.name}</span>
-            </Button>
-          ))}
+          <LoginOption />
         </div>
 
         <p className="text-sm text-center text-muted-foreground">
           Don't have an account?
-          <Button
-            variant="link"
-            onClick={() => console.log("Navigate to sign up")}
-          >
+          <Button variant="link" onClick={() => router.push("/signup")}>
             Sign Up Now
           </Button>
         </p>

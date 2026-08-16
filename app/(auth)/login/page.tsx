@@ -13,10 +13,13 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("/groups");
     console.log("Form submitted");
   };
 
   const handleSocialLogin = async (provider: string) => {
+    router.push("");
     console.log(`Logging in with ${provider}`);
   };
 
